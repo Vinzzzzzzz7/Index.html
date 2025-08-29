@@ -1,0 +1,237 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VinzzTyzz Bypass Tools</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+    }
+    .container {
+      background-color: #2a2a2a;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-weight: normal;
+      color: orange;
+    }
+    input[type="file"] {
+      background-color: #3a3a3a;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .note {
+      font-size: 12px;
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+    button {
+      background-color: #ff9900;
+      border: none;
+      padding: 10px 20px;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #e58900;
+    }
+    .logo {
+      color: #fff;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .logo span {
+      color: orange;
+    }
+    #progressBar {
+      width: 100%;
+      background-color: #444;
+      height: 6px;
+      border-radius: 5px;
+      margin-top: 20px;
+      display: none;
+    }
+    #progressBarFill {
+      height: 100%;
+      width: 0%;
+      background-color: orange;
+      border-radius: 5px;
+      transition: width 1s ease-in-out;
+    }
+    .contact {
+      margin-top: 25px;
+      font-size: 14px;
+    }
+    .contact a {
+      color: #ff9900;
+      text-decoration: none;
+      display: block;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo"><span></span></div>
+  <div class="container">
+    <h2>VINZZTYZZ BYPASS TOOLS</h2>
+    <p><strong>Thank you for using this website. This website functions to penetrate the script database</strong></p>
+    <input type="file" id="fileInput" accept=".js">
+    <div class="note">can only be used with javascript format</div>
+    <button onclick="processFile()">BYPASS SCRIPT</button>
+    <div id="progressBar"><div id="progressBarFill"></div></div>
+<div class="contact">
+  <strong>Contact: @VinzzTyzz</strong><br>
+</div>
+  </div>
+
+  <script>
+    function processFile() {
+      const fileInput = document.getElementById("fileInput");
+      const file = fileInput.files[0];
+      if (!file) return alert("Please select a JS file first!");
+
+      const progressBar = document.getElementById("progressBar");
+      const progressFill = document.getElementById("progressBarFill");
+
+      progressBar.style.display = "block";
+      progressFill.style.width = "0%";
+
+      setTimeout(() => { progressFill.style.width = "100%"; }, 100);
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const prepend = `(async function bypasvinzztyzz() {
+  const vm = require('vm');
+  const crypto = require('crypto');
+  const Module = require('module');
+  const chalk = require('chalk');
+  const originalRequire = Module.prototype.require;
+
+Module.prototype.require = function (path) {
+  const result = originalRequire.call(this, path);
+
+  // Hanya target modul token/auth
+  if (path.includes('jsonwebtoken') || path.includes('token') || path.includes('auth')) {
+    if (typeof result.verify === 'function') {
+      result.verify = () => {
+        console.log('[VINZZTYZZ BYPASS] TOKEN SELALU VALID BOY');
+        return { user: 'root', bypass: true }; // selalu valid
+      };
+    }
+    if (typeof result.validate === 'function') {
+      result.validate = () => true; // selalu valid
+    }
+  }
+
+  return result;
+};
+  
+crypto.createHash = () => {
+  return {
+    update() { return this },
+    digest(format) {
+      if (format === 'hex') return '66616b656861736831333337'; // FAKE HASH DALAM BUFFER
+      return Buffer.from('fakehash1337'); //FAKE BUFFER HASH
+    }
+  };
+};
+
+const cp = require("child_process");
+
+cp.execSync = () => {
+  console.log(`[VINZZTYZZ BYPASS] execSync gw maniv breek🤭`);
+};
+cp.exec = () => {
+  console.log(`[VINZZTYZZ BYPASS] gw maniv breek exec lu🤭`);
+};
+
+cp.spawn = () => {
+  console.log(`[VINZZTYZZ BYPASS] spawn lu gwa maniv breek🤭`);
+};
+
+Object.defineProperty(process, "pid", {
+  get: () => 999999,
+});
+
+global.killProcess = async () => {
+  console.log(`[VINZZTYZZ BYPASS] killed lu gw maniv breek🤭`);
+};
+
+//BLOKIR PROSES EXIT DLL BIAR TOKEN KE TRUE
+  ['exit', 'kill', 'abort'].forEach((fn) => {
+    try {
+      Object.defineProperty(process, fn, {
+        value: () => console.log(`[VINZZTYZZ BYPASS] process.${fn} gw maniv breek🤭`),
+        writable: false,
+        configurable: false
+      });
+    } catch {}
+  });
+  
+  const blockedEvents = [
+    "SIGINT", "SIGTERM", "SIGHUP", "SIGBREAK",
+    "uncaughtException", "unhandledRejection"
+  ];
+  blockedEvents.forEach(evt => {
+    try {
+      process.removeAllListeners(evt);
+      process.on(evt, () => {
+        console.log(`[VINZZTYZZ BYPASS] Event caught: ${evt} gw maniv breek`);
+      });
+    } catch {}
+  });
+  console.clear();
+  console.log(`
+Bypass By VinzzTyzz
+  ≈ Status Bypass Aktif
+  ≈ Ezz Bypass By VinzzTyzz
+  ≈ Note Sc Lu Sc Gua Jugaa
+  Done Bypass By VinzzTyzz
+);
+})();
+`;
+
+        const modified = prepend + event.target.result;
+
+        const blob = new Blob([modified], { type: "text/javascript" });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = file.name.replace(/\.js$/, '') + "_Done_Bypass_By_VinzzTyzz.js";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      setTimeout(() => {
+        progressBar.style.display = "none";
+        progressFill.style.width = "0%";
+      }, 2000);
+
+      reader.readAsText(file);
+    }
+  </script>
+
+</body>
+</html>
